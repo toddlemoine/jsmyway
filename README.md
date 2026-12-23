@@ -16,7 +16,7 @@ On a blocked site, open the toolbar popup and click **Allow for this session**, 
 
 ## How it works
 
-For each blocked document, the extension adds a `Content-Security-Policy: script-src 'none'` response header. The site's own CSP is left in place, and the browser enforces both. Because the browser sees scripting as enabled, `<noscript>` content would stay hidden, so a content script reveals it (this can be turned off). Embedded frames follow the top-level page's decision by default.
+For each blocked document (top-level page or embedded frame), the extension adds a `Content-Security-Policy: script-src 'none'` response header. The site's own CSP is left in place, and the browser enforces both. Because the browser sees scripting as enabled, `<noscript>` content would stay hidden, so a content script reveals it (this can be turned off). Embedded frames follow the top-level page's decision by default.
 
 ## Development
 
@@ -26,3 +26,7 @@ For each blocked document, the extension adds a `Content-Security-Policy: script
     npx web-ext run               # try it in a temporary Firefox profile
 
 To load it by hand, open `about:debugging`, choose This Firefox, then Load Temporary Add-on, and select `manifest.json`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

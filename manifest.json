@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "JS My Way",
   "version": "0.1.0",
-  "description": "Choose per site whether JavaScript runs, with one-click allow for the session.",
+  "description": "Turn JavaScript off per site with an allowlist, blocklist, or custom rules. Allow it for the session in one click.",
   "browser_specific_settings": {
     "gecko": {
       "id": "jsmyway@local",
@@ -16,7 +16,6 @@
   },
   "permissions": [
     "storage",
-    "tabs",
     "webRequest",
     "webRequestBlocking"
   ],

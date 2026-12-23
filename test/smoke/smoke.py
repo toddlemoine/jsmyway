@@ -94,6 +94,8 @@ def main():
         time.sleep(0.5)
         top = driver.title
         noscript_shown = bool(driver.find_elements(By.ID, "ns"))
+        if driver.find_elements(By.CSS_SELECTOR, "#nss, #nsm"):
+            failures.append("noscript reveal inserted a script or meta element")
         driver.switch_to.frame(driver.find_element(By.ID, "f"))
         frame = driver.execute_script("return document.title")  # driver.title is always the top page's
         driver.switch_to.default_content()
