@@ -27,6 +27,10 @@ For each blocked document (top-level page or embedded frame), the extension adds
 
 To load it by hand, open `about:debugging`, choose This Firefox, then Load Temporary Add-on, and select `manifest.json`.
 
+## Support
+
+Report problems or ask questions in [GitHub issues](https://github.com/toddlemoine/jsmyway/issues).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

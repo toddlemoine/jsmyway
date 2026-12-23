@@ -24,6 +24,13 @@ What this add-on changes on web pages:
 
 Privacy: JS My Way collects no data and makes no network requests. Your site lists and settings stay in Firefox's local extension storage. Session allowances are kept in session storage and are cleared when Firefox closes.
 
+Questions or problems? Open an issue at https://github.com/toddlemoine/jsmyway/issues
+
+## Support
+
+- Support site (AMO form field): https://github.com/toddlemoine/jsmyway/issues
+- Homepage: https://github.com/toddlemoine/jsmyway (also set as `homepage_url` in the manifest)
+
 ## Permissions, and why each is needed
 
 - Access your data for all websites (`<all_urls>`): the add-on must see each page's address to decide whether that site is blocked, and must add the header to blocked pages on any site you list.

@@ -3,6 +3,7 @@
   "name": "JS My Way",
   "version": "0.1.0",
   "description": "Turn JavaScript off per site with an allowlist, blocklist, or custom rules. Allow it for the session in one click.",
+  "homepage_url": "https://github.com/toddlemoine/jsmyway",
   "browser_specific_settings": {
     "gecko": {
       "id": "jsmyway@local",
