@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "JS My Way",
+  "version": "0.1.0",
+  "description": "Choose per site whether JavaScript runs, with one-click allow for the session.",
+  "browser_specific_settings": {
+    "gecko": { "id": "jsmyway@local", "strict_min_version": "128.0" }
+  },
+  "permissions": ["storage", "tabs", "webRequest", "webRequestBlocking"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "scripts": ["background.js"], "type": "module" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["noscript.js"], "run_at": "document_end", "all_frames": true }
+  ],
+  "action": {
+    "default_title": "JS My Way",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "commands": {
+    "toggle-session": {
+      "suggested_key": { "default": "Alt+Shift+J" },
+      "description": "Allow or revoke JavaScript for the current site this session"
+    }
+  },
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" }
+}
