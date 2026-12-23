@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1c1b22;
+  --muted: #5b5b66;
+  --border: #d7d7db;
+  --btn: #f0f0f4;
+  --btn-hover: #e2e2e8;
+  --primary: #0060df;
+  --primary-hover: #0250bb;
+  --primary-fg: #ffffff;
+  --blocked: #b3261e;
+  --blocked-bg: #fdecea;
+  --allowed: #1b6e3c;
+  --allowed-bg: #e3f4e9;
+  --focus: #0060df;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1b22;
+    --fg: #fbfbfe;
+    --muted: #b0b0bb;
+    --border: #3d3c46;
+    --btn: #2b2a33;
+    --btn-hover: #3a3944;
+    --primary: #7ab1ff;
+    --primary-hover: #99c3ff;
+    --primary-fg: #0b1a33;
+    --blocked: #ffb4ab;
+    --blocked-bg: #4a1f1c;
+    --allowed: #8fdcab;
+    --allowed-bg: #173a26;
+    --focus: #7ab1ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { padding: 16px; }
+p { margin: 0; }
+.host { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.state[data-policy="block"] { color: var(--blocked); background: var(--blocked-bg); }
+.state[data-policy="allow"] { color: var(--allowed); background: var(--allowed-bg); }
+.reason { margin-top: 10px; }
+.mode { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.actions:empty { display: none; }
+button {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--btn);
+  color: inherit;
+  cursor: pointer;
+}
+button:hover { background: var(--btn-hover); }
+button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); font-weight: 600; }
+button.primary:hover { background: var(--primary-hover); }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+footer { padding: 10px 16px; border-top: 1px solid var(--border); font-size: 12px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--fg); }
