@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS My Way settings</title>
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>JS My Way</h1>
+    <p class="lede">Choose where JavaScript runs. Changes save as you make them.</p>
+
+    <section aria-labelledby="h-mode">
+      <h2 id="h-mode">Mode</h2>
+      <div id="mode-cards" class="cards" role="radiogroup" aria-labelledby="h-mode"></div>
+    </section>
+
+    <section aria-labelledby="h-sites">
+      <h2 id="h-sites">Sites</h2>
+      <p class="hint">A site like <code>example.com</code> also covers its subdomains.</p>
+      <div id="custom-default" class="field" hidden>
+        <label for="custom-default-select">Default for other sites</label>
+        <select id="custom-default-select">
+          <option value="allow">Allow JavaScript</option>
+          <option value="block">Block JavaScript</option>
+        </select>
+      </div>
+      <form id="add-form" class="add" novalidate>
+        <label for="add-input">Add a site</label>
+        <div class="add-row">
+          <input id="add-input" type="text" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="add-error">
+          <select id="add-policy" aria-label="Policy for the new site" hidden>
+            <option value="block">Block</option>
+            <option value="allow">Allow</option>
+          </select>
+          <button type="submit">Add</button>
+        </div>
+        <p id="add-error" class="error" role="alert" hidden></p>
+      </form>
+      <ul id="site-list" class="sites" aria-label="Sites for the current mode"></ul>
+      <p id="empty" class="muted" hidden>No sites yet.</p>
+      <ul id="inactive" class="muted notes"></ul>
+    </section>
+
+    <section aria-labelledby="h-behavior">
+      <h2 id="h-behavior">Behavior</h2>
+      <div class="field">
+        <label for="opt-subframes">Embedded frames</label>
+        <select id="opt-subframes">
+          <option value="inherit">Embedded frames follow the page's setting</option>
+          <option value="own">Embedded frames use their own site's setting</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="opt-sessionScope">Session allow</label>
+        <select id="opt-sessionScope">
+          <option value="site">Session allow applies to the whole site</option>
+          <option value="tab">Session allow applies to this tab only</option>
+        </select>
+      </div>
+      <label class="check"><input id="opt-showNoscript" type="checkbox"> Show &lt;noscript&gt; fallback content on blocked pages</label>
+      <label class="check"><input id="opt-autoReload" type="checkbox"> Reload the page after changing its setting</label>
+      <p class="hint">Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> to toggle the session allow for the current site. Change the shortcut in <code>about:addons</code> (gear menu, Manage Extension Shortcuts).</p>
+    </section>
+
+    <section aria-labelledby="h-session">
+      <h2 id="h-session">Session</h2>
+      <p id="session-summary" class="muted"></p>
+      <ul id="session-sites" class="sites"></ul>
+      <button id="clear-session" type="button">Clear session allowances</button>
+    </section>
+
+    <section aria-labelledby="h-io">
+      <h2 id="h-io">Import and export</h2>
+      <div class="io">
+        <button id="export" type="button">Export settings</button>
+        <label class="file">Import settings <input id="import" type="file" accept="application/json,.json"></label>
+      </div>
+      <p id="import-error" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
